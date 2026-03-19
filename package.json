@@ -21,6 +21,7 @@
     "typescript": "~5.9.3"
   },
   "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.1013.0",
     "aws-cdk-lib": "^2.242.0",
     "constructs": "^10.5.0",
     "esbuild": "^0.27.4"
