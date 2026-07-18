@@ -1,4 +1,4 @@
-@URL = https://b09jgv7rs9.execute-api.eu-west-1.amazonaws.com
+@URL = https://du7x5is0wl.execute-api.eu-west-1.amazonaws.com
 
 ### Get Home Route
 GET {{URL}}

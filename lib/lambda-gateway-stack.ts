@@ -23,7 +23,7 @@ export class LambdaGatewayStack extends cdk.Stack {
       runtime: lambda.Runtime.NODEJS_22_X,
       entry: path.join(__dirname, '../src/lambda/handler.ts'),
       handler: 'lambdaFunc',
-      functionName: 'ExampleLambda',
+      functionName: `${this.stackName}-example-lambda`,
     })
 
     new cdk.CfnOutput(this, 'ExampleLambdaArn', {
@@ -35,7 +35,7 @@ export class LambdaGatewayStack extends cdk.Stack {
       runtime: lambda.Runtime.NODEJS_22_X,
       entry: path.join(__dirname, '../src/lambda/handler.ts'),
       handler: 'homeRoute',
-      functionName: 'HomeLambda',
+      functionName: `${this.stackName}-home-route-lambda`,
     })
 
     const httpApi = new apigateway.HttpApi(this, 'FirstApi', {
@@ -69,7 +69,7 @@ export class LambdaGatewayStack extends cdk.Stack {
         runtime: lambda.Runtime.NODEJS_22_X,
         entry: path.join(__dirname, '../src/lambda/handler.ts'),
         handler: 'createProfileRoute',
-        functionName: 'CreateProfileLambda',
+        functionName: `${this.stackName}-profile-lambda`,
       },
     )
 
@@ -86,7 +86,7 @@ export class LambdaGatewayStack extends cdk.Stack {
       runtime: lambda.Runtime.NODEJS_22_X,
       entry: path.join(__dirname, '../src/lambda/handler.ts'),
       handler: 'welcomeRoute',
-      functionName: 'WelcomeLambda',
+      functionName: `${this.stackName}-welcome-lambda`,
       environment: {
         USERNAME: 'Tatiana',
       },
@@ -105,7 +105,7 @@ export class LambdaGatewayStack extends cdk.Stack {
       runtime: lambda.Runtime.NODEJS_22_X,
       entry: path.join(__dirname, '../src/lambda/handler.ts'),
       handler: 'loginRoute',
-      functionName: 'LoginLambda',
+      functionName: `${this.stackName}-login-route-lambda`,
     })
 
     loginLambda.addEnvironment('SECRET_ID', this.secretsStack.secret.secretName)
